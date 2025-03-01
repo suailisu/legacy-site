@@ -149,6 +149,9 @@ collections:
   movies:
     output: true
     permalink: /:collection/:title/
+  games:
+    output: true
+    permalink: /:collection/:title/
     
 announcements:
   enabled: true

@@ -10,4 +10,7 @@ children:
   - title: divider
   - title: 苏幕遮
     permalink: /movies/
+  - title: divider
+  - title: 破阵乐
+    permalink: /games/
 ---
