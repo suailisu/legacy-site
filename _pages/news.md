@@ -2,7 +2,7 @@
 layout: page
 title: 乐府周刊
 permalink: /news/
-nav: true
+nav: false
 nav_order: 1
 ---
 
