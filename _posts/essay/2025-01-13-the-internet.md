@@ -120,4 +120,3 @@ thumbnail: assets/img/essay/2024-12-24/af-1-mid.png
 ## 工作（2023年——）
 
 时间来到了2023年5月，我开始正式工作了。
-
