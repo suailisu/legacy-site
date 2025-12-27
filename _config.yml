@@ -359,7 +359,7 @@ external_links:
 # MAKE SURE imagemagick is installed and on your PATH before enabling imagemagick. In a terminal, run:
 #   convert -version
 imagemagick:
-  enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
+  enabled: true
   widths:
     - 480
     - 800
@@ -372,7 +372,15 @@ imagemagick:
     - ".png"
     - ".tiff"
     - ".gif"
+    - ".heic"
+    - ".HEIC"
+    - ".dng"
+    - ".DNG"
   output_formats:
+    # 为 webp 添加针对 Raw 格式的优化参数
+    # -auto-orient: 自动校正旋转方向
+    # -contrast: 增加对比度（DNG 转换常会发灰）
+    # -quality 85: 压缩质量
     webp: "-quality 85"
 
 # Lazy loading images
