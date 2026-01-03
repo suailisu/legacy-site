@@ -1,0 +1,102 @@
+// _sass/_memos.scss
+
+.memo-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: var(--global-bg-color); // 适配你主题的变量
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+.memo-item {
+    display: flex;
+    padding: 20px 10px;
+    border-bottom: 1px solid var(--global-divider-color); // 使用主题的分隔线颜色
+}
+
+.memo-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 4px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.memo-body {
+    flex: 1;
+}
+
+.memo-name {
+    color: #576b95; 
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.memo-content {
+    color: var(--global-text-color);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.memo-gallery {
+    display: grid;
+    // 默认 3 列布局
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 95%; // 稍微宽一点，朋友圈通常比例很大
+    margin-top: 10px;
+
+    // 当只有一个图片容器时，切换为单图模式
+    &:has(.memo-img-wrapper:only-child) {
+        display: block; // 取消 grid 布局
+        
+        .memo-img-wrapper {
+            max-width: 85%; // 单张图占 85% 宽度
+            
+            figure, picture, img {
+                aspect-ratio: auto; // 恢复原始比例
+                max-height: 500px;  // 限制高度，防止竖图太长
+                width: auto;
+                object-fit: contain;
+                border-radius: 4px;
+            }
+        }
+    }
+}
+
+// 统一控制内部 figure 的边距，防止 al-folio 默认样式干扰
+.memo-img-wrapper {
+    width: 100%;
+    figure {
+        margin: 0 !important;
+    }
+}
+
+.memo-img {
+    // 这里的样式主要针对多图模式（3列）
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 2px;
+    cursor: zoom-in;
+}
+
+/* 适配单张图片展示 */
+.memo-gallery:has(.memo-img:only-child) {
+    display: block;
+    .memo-img {
+        max-width: 80%;
+        aspect-ratio: auto;
+        max-height: 300px;
+    }
+}
+
+.memo-footer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--global-text-color-light);
+    display: flex;
+    gap: 10px;
+}

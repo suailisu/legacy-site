@@ -1,15 +1,17 @@
 {% comment %} 
-  1. 提取后缀并转为小写 
+  强制清洗路径：去掉空格、换行，并确保它是字符串类型
 {% endcomment %}
-{% assign filename_parts = include.path | split: '.' %}
+{% assign cleaned_path = include.path | append: "" | strip %}
+{% assign filename_parts = cleaned_path | split: '.' %}
 {% assign ext = filename_parts.last | downcase %}
 
 {% comment %} 
-  2. 获取不带后缀的基础路径 (img_path)
-  处理逻辑：将原始路径中最后的后缀部分替换为空
+  直接计算基础路径：不再用 replace，用这个万能写法
 {% endcomment %}
-{% capture dot_ext %}.{{ filename_parts.last }}{% endcapture %}
-{% assign img_path = include.path | replace: dot_ext, "" %}
+{% assign dot_ext_size = filename_parts.last | size | plus: 1 %}
+{% assign path_size = cleaned_path | size %}
+{% assign base_size = path_size | minus: dot_ext_size %}
+{% assign img_path = cleaned_path | slice: 0, base_size %}
 
 <figure {% if include.slot %}slot="{{ include.slot }}"{% endif %}>
   <picture>
