@@ -97,6 +97,7 @@ let currentOpenId = null;
 function openComment(id, btn) {
   const container = document.getElementById('unified-giscus-container');
   const anchor = document.getElementById('anchor-' + id);
+  const giscusSlot = container.querySelector('.giscus'); // 获取真正的容器槽位
   
   // 1. 如果点击的是当前已打开的，就收起
   if (currentOpenId === id && container.style.display === 'block') {
@@ -106,7 +107,12 @@ function openComment(id, btn) {
     return;
   }
 
-  // 2. 搬家：把容器移动到当前点击的锚点下
+  // --- 关键修改：搬家前先清空旧内容，防止看到上一条的评论 ---
+  if (currentOpenId !== id) {
+    giscusSlot.innerHTML = ''; 
+  }
+
+  // 2. 搬家
   anchor.appendChild(container);
   container.style.display = 'block';
   
@@ -114,40 +120,27 @@ function openComment(id, btn) {
   document.querySelectorAll('.memo-comment-btn').forEach(b => b.innerText = '💬 评论');
   btn.innerText = '收起评论';
 
-  // 4. 获取当前主题
   const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 
-  // 5. 逻辑判断：是第一次初始化还是刷新内容
-  const iframe = container.querySelector('iframe.giscus-frame');
+  // 4. 逻辑判断
+  // 因为我们刚才清空了 innerHTML，所以这里一定会重新走“第一次加载”的逻辑
+  // 这种方式虽然比 postMessage 慢零点几秒，但绝对不会产生“串词”的 Bug
+  const script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.setAttribute("data-repo", "{{ site.giscus.repo }}");
+  script.setAttribute("data-repo-id", "{{ site.giscus.repo_id }}");
+  script.setAttribute("data-category", "{{ site.giscus.category }}");
+  script.setAttribute("data-category-id", "{{ site.giscus.category_id }}");
+  script.setAttribute("data-mapping", "specific");
+  script.setAttribute("data-term", "Memo-" + id);
+  script.setAttribute("data-theme", theme);
+  script.setAttribute("data-reactions-enabled", "1");
+  script.setAttribute("data-lang", "zh-CN");
+  script.setAttribute("data-input-position", "top");
+  script.crossOrigin = "anonymous";
+  script.async = true;
   
-  if (!iframe) {
-    // 第一次加载脚本
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", "{{ site.giscus.repo }}");
-    script.setAttribute("data-repo-id", "{{ site.giscus.repo_id }}");
-    script.setAttribute("data-category", "{{ site.giscus.category }}");
-    script.setAttribute("data-category-id", "{{ site.giscus.category_id }}");
-    script.setAttribute("data-mapping", "specific");
-    script.setAttribute("data-term", "Memo-" + id);
-    script.setAttribute("data-theme", theme);
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-lang", "zh-CN");
-    script.setAttribute("data-input-position", "top");
-    script.crossOrigin = "anonymous";
-    script.async = true;
-    container.querySelector('.giscus').appendChild(script);
-  } else {
-    // 已经有实例了，发送消息通知 Giscus 切换讨论主题
-    iframe.contentWindow.postMessage({
-      giscus: {
-        setConfig: {
-          term: 'Memo-' + id,
-          theme: theme
-        }
-      }
-    }, 'https://giscus.app');
-  }
+  giscusSlot.appendChild(script);
   
   currentOpenId = id;
 }

@@ -13,4 +13,7 @@ children:
   - title: divider
   - title: 破阵乐
     permalink: /games/
+  - title: divider
+  - title: Moments
+    permalink: /memos/
 ---
