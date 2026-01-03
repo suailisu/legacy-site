@@ -1,0 +1,35 @@
+- id: "games"
+  label: "破阵乐"
+  value_base: 600
+  color: "#9a60b4" # 木槿紫
+  prefix: "[游戏]"
+
+- id: "memos"
+  label: "相见欢"
+  value_base: 500
+  color: "#f3a694" # 胭脂红
+  prefix: "[朋友圈]"
+
+- id: "movies"
+  label: "苏幕遮"
+  value_base: 400
+  color: "#91cc75" # 竹青色
+  prefix: "[观影]"
+
+- id: "books"
+  label: "字字锦"
+  value_base: 300
+  color: "#fac858" # 琥珀黄
+  prefix: "[书摘]"
+
+- id: "news"
+  label: "浣溪沙"
+  value_base: 200
+  color: "#73c0de" # 湖水蓝
+  prefix: "[近况]"
+
+- id: "posts"
+  label: "文心雕龙"
+  value_base: 100
+  color: "#5470c6" # 靛蓝
+  prefix: "[文章]"
