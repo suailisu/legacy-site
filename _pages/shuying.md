@@ -14,6 +14,6 @@ children:
   - title: 破阵乐
     permalink: /games/
   - title: divider
-  - title: Moments
+  - title: 相见欢
     permalink: /memos/
 ---
