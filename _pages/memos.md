@@ -8,6 +8,9 @@ permalink: /memos/
   <div class="memo-container">
     {% assign last_month = "" %}
     {% for item in site.data.memos %}
+      {% assign profile_key = item.profile | default: "me" %}
+      {% assign profile = site.data.profiles[profile_key] %}
+
       {% comment %} 月份锚点逻辑 {% endcomment %}
       {% assign current_month = item.date | date: "%Y-%m" %}
       {% if current_month != last_month %}
@@ -16,14 +19,12 @@ permalink: /memos/
       {% endif %}
 
       <div class="memo-item" style="border-bottom: 1px solid var(--global-divider-color); padding-bottom: 25px; margin-bottom: 25px;">
-        <img src="/assets/img/profile/winter_avatar.png" class="memo-avatar">
+        <img src="{{ profile.avatar | relative_url }}" class="memo-avatar">
     
         <div class="memo-body">
-          <span class="memo-name">爱力酥</span>
+          <span class="memo-name">{{ profile.name }}</span>
           
-          <div class="memo-content" style="margin: 10px 0;">
-            {{ item.content }}
-          </div>
+          <div class="memo-content" style="margin: 10px 0; white-space: pre-wrap;">{{ item.content | strip }}</div>
 
           {% if item.images %}
             <div class="memo-gallery">
@@ -40,12 +41,27 @@ permalink: /memos/
             </div>
           {% endif %}
 
+          {% if item.location %}
+                <div class="memo-location" style="font-size: 12px; margin-top: 8px;">
+                  <i class="fa-solid fa-location-dot"></i>
+                  
+                  {% if item.location.link %}
+                    {% comment %} 只有当 link 为 true 时才生成 <a> 标签 {% endcomment %}
+                    <a href="https://www.google.com/maps/search/?api=1&query={{ item.location.name | url_encode }}" 
+                      target="_blank" 
+                      style="color: #576b95; text-decoration: none;">
+                      {{ item.location.name }}
+                    </a>
+                  {% else %}
+                    {% comment %} 否则只显示灰色文本 {% endcomment %}
+                    <span style="color: #888;">{{ item.location.name }}</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+
           <div class="memo-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
             <div style="font-size: 0.85rem; color: var(--global-text-color-light);">
               <span>{{ item.date }}</span>
-              {% if item.location %}
-                <span class="memo-loc" style="margin-left: 10px; color: #576b95;">{{ item.location }}</span>
-              {% endif %}
             </div>
 
             {% assign memo_id = item.date | date: "%Y%m%d%H%M%S" %}

@@ -1,13 +1,51 @@
+- date: 2026-01-03 14:12
+  profile: xb
+  content: 好无语啊，被手柄砸到，破了个大口子😅
+  images: 
+    - /assets/img/memos/2026/Jan/IMG_3662.jpeg
+  location: 
+    name: Bellevue·家里
+    link: false
+
+- date: 2026-01-03 13:49
+  profile: xb
+  content: 我做的饭也太好粗了吧！哼哼，得意！
+  location: 
+    name: Bellevue·家里
+    link: false
+
 - date: 2026-01-03 11:33
-  content: "oh在Ge老师的指导下，给我的博客搞了一个‘朋友圈’模块，看起来还不错诶。今天我早起了！小b说她要做我的减肥指导，今天上午我跟她一起去健身房做了一组最轻松的运动😁，感觉很好😌"
-  location: "Bellevue·家里"
+  content: >
+    oh在Ge老师的指导下，给我的博客搞了一个‘朋友圈’模块，看起来还不错诶。
+    今天我早起了！小b说她要做我的减肥指导，今天上午我跟她一起去健身房做了一组最轻松的运动😁，感觉很好😌
+  location: 
+    name: Bellevue·家里
+    link: false
 
 - date: 2026-01-02 13:37
-  content: "今天逛美卡论坛的时候，发现才搞的 E*Trade savings 有了更好的开户奖励，打了3个客服都说不能 match，裂开！"
-  location: "Bellevue·司里"
+  content: >
+    今天逛美卡论坛的时候，发现才搞的 E*Trade savings 有了更好的开户奖励，打了3个客服都说不能 match，裂开！
+  location: 
+    name: Bellevue·司里
+    link: false
 
 - date: 2026-01-01 20:31
-  content: "昨天刚说用显示器玩厨房脖子伸着难受，今天就在公寓垃圾房里捡到了一个大电视！老天对我太好了😁"
+  content: >
+    昨天刚说用显示器玩厨房脖子伸着难受，今天就在公寓垃圾房里捡到了一个大电视！老天对我太好了😁
   images: 
     - /assets/img/memos/2026/Jan/IMG_6651.jpeg
-  location: "Bellevue·家里"
+  location: 
+    name: Bellevue·家里
+    link: false
+
+- date: 2026-01-01 14:14
+  content: |
+    新年第一天来吃豆捞坊。今天我破天荒早早地就换好了衣服没有磨蹭就出门了，结果早到了近一个小时，只能坐门口等着。
+    照例是点了一份套餐和一份牛，锅底是小b最爱的养生菌王锅和鸳鸯锅（小b要吃银汤配的猪，我吃番茄锅）。
+    
+    P.S 这个牛板腱报吃，记得下次别点！
+  images: 
+    - /assets/img/memos/2026/Jan/IMG_6635.jpeg
+  location:
+    name: Bellevue·Dolar shop
+    link: true
