@@ -100,3 +100,116 @@
     display: flex;
     gap: 10px;
 }
+
+/* 整体布局容器 */
+.memos-layout-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1000px; /* 调大整体宽度以容纳侧边栏 */
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 侧边栏容器 */
+.memo-timeline-sidebar {
+  width: 180px;
+  position: sticky;
+  top: 100px; /* 距离顶部距离，根据你导航栏高度调整 */
+  display: none; /* 默认隐藏，在桌面端显示 */
+
+  @media (min-width: 992px) {
+    display: block;
+  }
+}
+
+.timeline-sticky-card {
+  padding: 15px;
+  border-left: 2px solid var(--global-divider-color);
+}
+
+.timeline-title {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--global-text-color);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    margin-bottom: 12px;
+    position: relative;
+  }
+}
+
+.timeline-link {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--global-text-color-light);
+  text-decoration: none;
+  transition: all 0.2s;
+
+  &:hover {
+    color: #576b95; // 微信蓝色
+    text-decoration: none;
+    .dot {
+      background: #576b95;
+      transform: scale(1.2);
+    }
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--global-divider-color);
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: all 0.2s;
+  }
+
+  .count {
+    margin-left: auto;
+    font-size: 11px;
+    background: var(--global-code-bg-color);
+    padding: 2px 6px;
+    border-radius: 10px;
+    opacity: 0.6;
+  }
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+
+.memo-footer {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #888;
+
+  .memo-comment-btn {
+    margin-left: auto; /* 将按钮推向右侧 */
+    color: #576b95;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover { opacity: 0.8; }
+  }
+}
+
+.memo-giscus-container {
+  margin-top: 12px;
+  padding: 10px;
+  background-color: var(--global-code-bg-color); /* 使用主题变量适配暗色模式 */
+  border-radius: 8px;
+  border: 1px solid var(--global-divider-color);
+}
