@@ -1,38 +1,42 @@
-<div class="col-md-10">
-  {% if page.long_content %}
-  <a href="{% if page.redirect %}{{ page.redirect }}{% else %}{{ page.url | relative_url }}{% endif %}">
-  {% endif %}  
-    <div class="card h-100 {% if page.long_content %}hoverable{% endif %}">
-      <div class="row no-gutters">
-        {% if page.img %}
-          <div class="col-md-5">
-            {% include figure.liquid loading="eager" path=page.img sizes="(min-width: 768px) 156px, 50vw" alt="page thumbnail" class="card-img" zoomable=true %}
+<div class="col-md-10 mx-auto mb-5">
+  <div class="card movie-custom-card border-0 shadow-sm">
+    <div class="row g-0">
+      
+      {% if page.img %}
+      <div class="col-md-4">
+        <div class="movie-poster-frame">
+          <img src="{{ page.img | relative_url }}" alt="{{ page.title }}">
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="col-md-8">
+        <div class="movie-content-frame">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <h3 class="card-title font-weight-bold mb-0" style="font-size: 1.4rem;">{{ page.title }}</h3>
+            <div class="card-subtitle-stars">
+              {% for i in (1..5) %}
+                <span class="star {% if i <= page.star %}full{% else %}empty{% endif %}">★</span>
+              {% endfor %}
+              {% if page.star == 6 %}<span class="heart">❤</span>{% endif %}
+            </div>
           </div>
-        {% endif %}
-        <div class="{% if page.img %}col-md-7{% else %}col-md-12{% endif %}">
-          <div class="card-body">
-            <h3 class="card-title">{{ page.title }}</h3>
-            <div class="card-subtitle">
-            {% for i in (1..5) %}
-              {% if i <= page.star %}
-                <span class="full">★</span>
-              {% else %}
-                <span class="empty">★</span>
-              {% endif %}
-            {% endfor %}
-            {% if page.star == 6 %}
-              <span class="overflow">❤</span>
+
+          <div class="mb-3" style="width: 30px; height: 3px; background-color: #91cc75;"></div>
+
+          <div class="movie-body-text mb-4">
+            <p class="card-text">{{ page.description | strip }}</p>
+          </div>
+
+          <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+            <small class="text-muted font-italic">{{ page.date | date: '%Y.%m.%d' }}</small>
+            {% if page.long_content %}
+              <a href="{{ page.url | relative_url }}" class="text-success font-weight-bold" style="text-decoration: none; font-size: 0.9rem;">阅全文 <i class="fas fa-chevron-right small"></i></a>
             {% endif %}
-            </div>
-            <p class="card-text">{{ page.description }}</p>
-            <div class="card-footer">
-              {{ page.date | date: '%Y.%-m.%-d'}}
-            </div>
           </div>
         </div>
       </div>
+
     </div>
-  {% if page.long_content %}
-  </a>
-  {% endif %}  
+  </div>
 </div>

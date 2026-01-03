@@ -1,9 +1,17 @@
-<div class="grid-item">
+{% comment %} 
+  计算一个基于日期的唯一 ID，与热力图脚本中的 u 变量保持一致 
+{% endcomment %}
+{% assign m_id = movie.date | date: "%Y%m%d%H%M%S" %}
+
+<div class="grid-item" id="anchor-{{ m_id }}" style="position: relative;">
     <a href="{{ movie.url | relative_url }}">
-        <img 
-            src="{{ movie.img | relative_url }}"
-            loading="lazy"
-            width="100%"
-        />
+        <div class="movie-poster-wrapper">
+            <img 
+                src="{{ movie.img | relative_url }}" 
+                loading="lazy" 
+                alt="{{ movie.title }}"
+                style="width: 100%; transition: transform 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"
+            />
+        </div>
     </a>
 </div>

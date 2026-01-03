@@ -1,0 +1,104 @@
+/* 电影墙布局 */
+.movies .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* 响应式格数 */
+    gap: 20px;
+    padding: 10px 0;
+}
+
+/* 海报悬停效果 */
+.movie-poster-wrapper:hover img {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* 锚点跳转后的高亮效果（苏幕遮绿） */
+:target img {
+    outline: 3px solid #91cc75; /* 热力图中的苏幕遮绿 */
+    outline-offset: 4px;
+    animation: flash 1.5s infinite alternate;
+}
+
+@keyframes flash {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+}
+
+/* 手机端适配 */
+@media (max-width: 576px) {
+    .movies .grid {
+        grid-template-columns: repeat(3, 1fr); /* 手机端每行3个 */
+        gap: 10px;
+    }
+}
+
+
+/* --- 修复版电影卡片 UI --- */
+
+:root {
+  --movie-padding: 25px; /* 统一海报左/上/下与文字右/上/下的间距 */
+}
+
+.movie-custom-card {
+  background-color: var(--global-card-bg-color, #fff);
+  border-radius: 12px !important;
+  overflow: hidden;
+  height: auto;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+/* 海报布局：控制 左、上、下 边距 */
+.movie-poster-frame {
+  padding: var(--movie-padding) 0 var(--movie-padding) var(--movie-padding);
+  height: 100%;
+}
+
+.movie-poster-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* 内容布局：控制 右、上、下 边距 */
+.movie-content-frame {
+  padding: var(--movie-padding);
+  padding-left: 20px; /* 海报与文字之间的呼吸感间距 */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 文字首段不空格 & 完整显示 */
+.card-text {
+  font-size: 0.95rem;
+  line-height: 1.8; /* 稍微增加行高，提升长文阅读体验 */
+  color: var(--global-text-color-light, #444) !important;
+  margin: 0;
+  
+  /* 关键：取消首行缩进 */
+  text-indent: 0 !important; 
+  padding-top: 5px;
+  
+  /* 确保完整显示 */
+  white-space: pre-wrap;
+  display: block;
+  overflow: visible;
+}
+
+/* 星星颜色 */
+.card-subtitle-stars span.star.full { color: #fac858 !important; }
+.card-subtitle-stars span.star.empty { color: #e9ecef !important; }
+.card-subtitle-stars span.heart { color: #ff5e5e !important; }
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .movie-poster-frame {
+    padding: var(--movie-padding);
+    padding-bottom: 0;
+  }
+  .movie-content-frame {
+    padding: var(--movie-padding);
+  }
+}
