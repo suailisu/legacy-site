@@ -1,0 +1,1 @@
+document.addEventListener("readystatechange",(()=>{if("interactive"===document.readyState){let e=navigator.platform.toUpperCase().indexOf("MAC")>=0,t=document.querySelector("#search-toggle .nav-link");t&&e&&(t.innerHTML='\u4f17\u91cc\u5bfb\u5b83 <i class="ti ti-search"></i>')}}));
